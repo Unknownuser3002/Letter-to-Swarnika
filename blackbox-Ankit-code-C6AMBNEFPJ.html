@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For Swarnika</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#fff9ec;
+  --red:#d00000;
+  --dark:#9d0208;
+  --accent:#ffb703;
+  --gold:#f6c453;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffccd5;
+  font-family:Georgia, serif;
+  overflow:hidden;
+}
+
+.container{
+  position:relative;
+  width:90vw;
+  max-width:360px;
+  height:260px;
+  perspective:1200px;
+}
+
+.envelope{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width:100%;
+  height:100%;
+  background:var(--red);
+  border-radius:0 0 10px 10px;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+  cursor:pointer;
+  z-index: 3;
+}
+
+/* Updated Name Position: On Top */
+.to-name{
+  position:absolute;
+  top: 40px; /* Moved higher up */
+  width:100%;
+  text-align:center;
+  font-family:'Great Vibes', cursive;
+  font-size:1.2rem; /* Changed to match 'From Ankit' style */
+  color:var(--gold);
+  letter-spacing:1px;
+  transition: opacity 0.4s ease;
+  z-index:4;
+}
+
+.from-name{
+  position:absolute;
+  bottom:12px;
+  right:14px;
+  font-family:'Great Vibes', cursive;
+  font-size:1.2rem;
+  color:var(--gold);
+  transition: opacity 0.4s ease;
+  z-index:4;
+}
+
+.flap{
+  pointer-events:none;
+  position:absolute;
+  top:0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 180px solid transparent;
+  border-right: 180px solid transparent;
+  border-top: 140px solid var(--dark);
+  transform-origin:top;
+  transition:.7s;
+  z-index:6;
+}
+
+@media (max-width: 400px) {
+  .flap { border-left-width: 45vw; border-right-width: 45vw; }
+}
+
+.seal{
+  pointer-events:none;
+  position:absolute;
+  top:120px;
+  left:50%;
+  transform: translateX(-50%);
+  width:50px;
+  height:50px;
+  background:var(--accent);
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.3);
+  z-index:7;
+  animation:pulse 1.5s infinite;
+  font-size: 1.5rem;
+}
+
+@keyframes pulse{
+  0%,100%{transform:translateX(-50%) scale(1)}
+  50%{transform:translateX(-50%) scale(1.1)}
+}
+
+.letter{
+  position:absolute;
+  top: 10px;
+  left: 10px;
+  width: calc(100% - 20px);
+  height: 240px;
+  background:var(--paper);
+  padding:20px;
+  border-radius:6px;
+  transition: transform 0.8s ease-in-out, height 0.8s ease-in-out;
+  overflow:hidden;
+  z-index: 2;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Open States */
+.container.open .flap{ transform:rotateX(180deg); z-index: 1; }
+.container.open .seal{ opacity:0; transform:translateX(-50%) scale(0); }
+.container.open .to-name, .container.open .from-name{ opacity:0; pointer-events: none; }
+
+.container.open .letter{
+  transform:translateY(-220px);
+  height: 480px;
+  z-index:10;
+  overflow-y:auto;
+}
+
+/* Tabs */
+.tab-menu{
+  display:flex;
+  justify-content:space-between;
+  border-bottom:2px solid #ddd;
+  margin-bottom:15px;
+  position:sticky;
+  top:-20px;
+  background:var(--paper);
+  padding: 5px 0;
+}
+
+.tab-btn{
+  border:none;
+  background:none;
+  font-size:.7rem;
+  font-weight:bold;
+  color:var(--dark);
+  cursor:pointer;
+}
+
+.tab-btn.active{ border-bottom:2px solid var(--red); color:var(--red); }
+
+.tab-content{ display:none; animation:fade .4s; line-height: 1.6; font-size: 0.9rem; color: #333; }
+.tab-content.active{ display:block; }
+
+@keyframes fade{ from{opacity:0} to{opacity:1} }
+
+h3{ color:var(--red); text-align:center; font-family:'Great Vibes', cursive; font-size: 1.8rem; margin: 10px 0; }
+
+.footer{
+  margin-top:25px;
+  text-align:center;
+  font-size:.75rem;
+  color:#888;
+  border-top:1px solid #eee;
+  padding-top:10px;
+}
+
+.hint{
+  position:absolute;
+  bottom:-50px;
+  width:100%;
+  text-align:center;
+  font-weight:bold;
+  color:var(--dark);
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+  <div class="flap"></div>
+  <div class="seal">❤️</div>
+
+  <div class="envelope" onclick="toggleOpen()">
+    <div class="to-name">To Swarnika</div>
+    <div class="from-name">From Ankit</div>
+  </div>
+
+  <div class="letter" id="theLetter">
+    <div class="tab-menu">
+      <button class="tab-btn active" onclick="openTab(event, 'story')">Our Story</button>
+      <button class="tab-btn" onclick="openTab(event, 'dreams')">Dreams</button>
+      <button class="tab-btn" onclick="openTab(event, 'feelings')">Feelings</button>
+      <button class="tab-btn" onclick="openTab(event, 'memories')">Memories</button>
+    </div>
+
+    <div id="story" class="tab-content active">
+      <h3>Our Story</h3>
+      <p>We first met each other during the online classes in 4th grade. Ma'am had told us to help you with the previous study materials.</p>
+      <p>I started sending you the works initially but after some time I refrained from sending them, because I had to look for the previous PDFs. After 5th grade, there was no connection between us. In the 8th grade, faith put us in the same section.</p>
+      <p>Then you came into the class with your <b>iconic haircut</b>, and it felt like your magic had worked perfectly. On 21st June I proposed to you. You accepted me but also friend-zoned me, but after 9 days you finally completely accepted me. With god's blessings, we are on our 2nd valentine's week.</p>
+    </div>
+
+    <div id="dreams" class="tab-content">
+      <h3>Dreams</h3>
+      <p>I have dreamed of getting married to you and having two kids, a girl and a boy. I dream of leaving this world with you sitting beside me, putting your hands on my head while I count my last breaths.</p>
+      <p>I strongly believe that we will get our parents' permission and be married with their blessings. I would do anything to attain this.</p>
+    </div>
+
+    <div id="feelings" class="tab-content">
+      <h3>My Feelings</h3>
+      <p>I know we have been almost two years together... would you stay beside my side forever until the day I could call you my wife? And beyond even that day.</p>
+      <p style="text-align:center; font-weight:bold; color:var(--red); font-size: 1.1rem; margin-top: 20px;">
+        I LOVE YOU AND WOULD LOVE YOU FOREVER ❤️
+      </p>
+    </div>
+
+    <div id="memories" class="tab-content">
+      <h3>Memories</h3>
+      <p><b>📅 Day I Proposed:</b> 21/06/2024</p>
+      <p><b>💖 Day I Was Accepted:</b> 29/06/2024</p>
+      <p style="margin-top: 15px; font-style: italic; text-align: center;">"Every moment with you is a treasure."</p>
+    </div>
+
+    <div class="footer">
+      Made with love by Ankit ❤️
+    </div>
+  </div>
+
+  <div class="hint">Tap the envelope to open 💌</div>
+</div>
+
+<script>
+function toggleOpen(){
+  document.getElementById("box").classList.toggle("open");
+}
+
+function openTab(evt, id){
+  evt.stopPropagation();
+  let contents = document.getElementsByClassName("tab-content");
+  for (let i = 0; i < contents.length; i++) {
+    contents[i].classList.remove("active");
+  }
+  let buttons = document.getElementsByClassName("tab-btn");
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove("active");
+  }
+  document.getElementById(id).classList.add("active");
+  evt.currentTarget.classList.add("active");
+}
+</script>
+
+</body>
+</html>
